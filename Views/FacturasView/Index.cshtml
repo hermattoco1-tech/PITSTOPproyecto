@@ -1,0 +1,147 @@
+﻿@@model IEnumerable<PitStop.API.Models.Factura>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+
+    @if (TempData["Exito"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Exito"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary">
+            Facturas PitStop
+        </h2>
+
+        <a href="/FacturasView/Create" class="btn btn-success">
+            ➕ Nueva Factura
+        </a>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-6">
+                    <input type="text" name="buscar" class="form-control" placeholder="Buscar por número de factura..." value="@ViewBag.Buscar" />
+                </div>
+                <div class="col-md-4">
+                    <select name="estado" class="form-control">
+                        <option value="">-- Todos los estados --</option>
+                        <option value="Pagada" @(ViewBag.Estado == "Pagada" ? "selected" : "")>Pagada</option>
+                        <option value="Pendiente" @(ViewBag.Estado == "Pendiente" ? "selected" : "")>Pendiente</option>
+                        <option value="Anulada" @(ViewBag.Estado == "Anulada" ? "selected" : "")>Anulada</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">🔍 Filtrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-lg">
+
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">
+                Historial de Facturas
+            </h4>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-hover table-bordered align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Número</th>
+                        <th>Subtotal</th>
+                        <th>IVA</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                <strong>@item.Numero</strong>
+                            </td>
+
+                            <td>
+                                ₡ @item.Subtotal.ToString("N2")
+                            </td>
+
+                            <td>
+                                ₡ @item.IVA.ToString("N2")
+                            </td>
+
+                            <td>
+                                <strong>
+                                    ₡ @item.Total.ToString("N2")
+                                </strong>
+                            </td>
+
+                            <td>
+
+                                @if (item.Estado == "Pagada")
+                                {
+                                    <span class="badge bg-success">
+                                        PAGADA
+                                    </span>
+                                }
+                                else if (item.Estado == "Pendiente")
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        PENDIENTE
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">
+                                        ANULADA
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>
+                                <a href="/FacturasView/Edit/@item.Id" class="btn btn-sm btn-primary">✏️ Editar</a>
+                                <a href="/FacturasView/DescargarPDF/@item.Id" class="btn btn-sm btn-success" target="_blank">📄 PDF</a>
+                                <form action="/FacturasView/Delete/@item.Id" method="post" style="display:inline;">
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar esta factura?')">🗑️ Eliminar</button>
+                                </form>
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,105 @@
+﻿@model IEnumerable<PitStop.API.Models.OrdenTrabajo>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+
+    @if (TempData["Exito"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Exito"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Órdenes de Trabajo</h2>
+        <a href="/OrdenesView/Create" class="btn btn-success">
+            ➕ Nueva Orden
+        </a>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-6">
+                    <input type="text" name="buscar" class="form-control" placeholder="Buscar por número o motivo..." value="@ViewBag.Buscar" />
+                </div>
+                <div class="col-md-4">
+                    <select name="estado" class="form-control">
+                        <option value="">-- Todos los estados --</option>
+                        <option value="Pendiente" @(ViewBag.Estado == "Pendiente" ? "selected" : "")>Pendiente</option>
+                        <option value="En Proceso" @(ViewBag.Estado == "En Proceso" ? "selected" : "")>En Proceso</option>
+                        <option value="Completada" @(ViewBag.Estado == "Completada" ? "selected" : "")>Completada</option>
+                        <option value="Cancelada" @(ViewBag.Estado == "Cancelada" ? "selected" : "")>Cancelada</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">🔍 Filtrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped shadow">
+            <thead class="table-dark">
+                <tr>
+                    <th>Número</th>
+                    <th>Cliente</th>
+                    <th>Vehículo</th>
+                    <th>Motivo</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><strong>@item.Numero</strong></td>
+                        <td>@item.ClienteId</td>
+                        <td>@item.VehiculoId</td>
+                        <td>@item.Motivo</td>
+                        <td>
+                            @if (item.Estado == "Completada")
+                            {
+                                <span class="badge bg-success">@item.Estado</span>
+                            }
+                            else if (item.Estado == "En Proceso")
+                            {
+                                <span class="badge bg-info">@item.Estado</span>
+                            }
+                            else if (item.Estado == "Cancelada")
+                            {
+                                <span class="badge bg-danger">@item.Estado</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">@item.Estado</span>
+                            }
+                        </td>
+                        <td>
+                            <a href="/OrdenesView/Edit/@item.Id" class="btn btn-sm btn-primary">✏️ Editar</a>
+                            <a href="/OrdenesView/DescargarReporte" class="btn btn-sm btn-success" target="_blank">📄 Reporte</a>
+                            <form action="/OrdenesView/Delete/@item.Id" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar esta orden?')">🗑️ Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

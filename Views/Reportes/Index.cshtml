@@ -1,0 +1,79 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+
+    <h2 class="mb-4 text-primary">
+        Reportes Generales
+    </h2>
+
+    <div class="row">
+
+        <div class="col-md-3">
+
+            <div class="card bg-primary text-white shadow">
+
+                <div class="card-body">
+
+                    <h5>Total Clientes</h5>
+
+                    <h1>@ViewBag.Clientes</h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card bg-success text-white shadow">
+
+                <div class="card-body">
+
+                    <h5>Total Vehículos</h5>
+
+                    <h1>@ViewBag.Vehiculos</h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card bg-warning shadow">
+
+                <div class="card-body">
+
+                    <h5>Total Órdenes</h5>
+
+                    <h1>@ViewBag.Ordenes</h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card bg-danger text-white shadow">
+
+                <div class="card-body">
+
+                    <h5>Total Facturas</h5>
+
+                    <h1>@ViewBag.Facturas</h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

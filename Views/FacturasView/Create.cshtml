@@ -1,0 +1,67 @@
+@model PitStop.API.Models.Factura
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4 text-primary">Nueva Factura</h2>
+
+    <div class="card shadow">
+        <div class="card-body">
+
+            <form asp-action="Create" method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Orden de Trabajo</label>
+                    <select asp-for="OrdenTrabajoId" class="form-control" required>
+                        <option value="">-- Selecciona una orden --</option>
+                        @foreach (var orden in ViewBag.Ordenes)
+                        {
+                            <option value="@orden.Id">@orden.Numero - @orden.Motivo</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Subtotal (₡)</label>
+                    <input asp-for="Subtotal" type="number" step="0.01" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">IVA (13%)</label>
+                    <input type="number" class="form-control" id="iva" readonly />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Total (₡)</label>
+                    <input type="number" class="form-control" id="total" readonly />
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success">
+                        ✓ Crear Factura
+                    </button>
+                    <a href="/FacturasView/Index" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+    document.getElementById('Subtotal').addEventListener('input', function () {
+        const subtotal = parseFloat(this.value) || 0;
+        const iva = subtotal * 0.13;
+        const total = subtotal + iva;
+
+        document.getElementById('iva').value = iva.toFixed(2);
+        document.getElementById('total').value = total.toFixed(2);
+    });
+</script>

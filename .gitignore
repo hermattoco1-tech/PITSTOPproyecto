@@ -1,0 +1,34 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.sln.iml
+.vscode/
+
+# Local database
+*.db
+*.mdf
+*.ldf
+
+# Dependencies
+node_modules/
+packages/
+
+# Environment
+appsettings.local.json
+*.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Build output
+dist/
+build/

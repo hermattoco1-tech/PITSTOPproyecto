@@ -1,0 +1,63 @@
+﻿@model IEnumerable<PitStop.API.Models.Cliente>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Clientes Registrados</h2>
+
+<div class="card shadow mb-4">
+
+    <div class="card-header bg-success text-white">
+        Nuevo Cliente
+    </div>
+
+    <div class="card-body">
+
+        <input class="form-control mb-2"
+               placeholder="Nombre" />
+
+        <input class="form-control mb-2"
+               placeholder="Correo" />
+
+        <input class="form-control mb-2"
+               placeholder="Teléfono" />
+
+        <button class="btn btn-success">
+            Guardar
+        </button>
+
+    </div>
+
+</div>
+
+<table class="table table-striped shadow">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>ID</th>
+            <th>Identificación</th>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th>Correo</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Identificacion</td>
+                <td>@item.Nombre</td>
+                <td>@item.Telefono</td>
+                <td>@item.Correo</td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>

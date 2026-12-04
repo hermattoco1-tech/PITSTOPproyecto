@@ -1,0 +1,80 @@
+@model PitStop.API.Models.OrdenTrabajo
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4 text-primary">@(Model.Id == 0 ? "Nueva Orden de Trabajo" : "Editar Orden de Trabajo")</h2>
+
+    <div class="card shadow">
+        <div class="card-body">
+
+            <form asp-action="@(Model.Id == 0 ? "Create" : "Edit")" method="post">
+
+                @if (Model.Id != 0)
+                {
+                    <input type="hidden" asp-for="Id" />
+                }
+
+                <div class="mb-3">
+                    <label class="form-label">Cliente</label>
+                    <select asp-for="ClienteId" class="form-control" required>
+                        <option value="">-- Selecciona un cliente --</option>
+                        @foreach (var cliente in ViewBag.Clientes)
+                        {
+                            <option value="@cliente.Id" @(cliente.Id == Model.ClienteId ? "selected" : "")>@cliente.Nombre</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Vehículo</label>
+                    <select asp-for="VehiculoId" class="form-control" required>
+                        <option value="">-- Selecciona un vehículo --</option>
+                        @foreach (var vehiculo in ViewBag.Vehiculos)
+                        {
+                            <option value="@vehiculo.Id" @(vehiculo.Id == Model.VehiculoId ? "selected" : "")>@vehiculo.Placa - @vehiculo.Marca @vehiculo.Modelo</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Kilometraje al Ingreso</label>
+                    <input asp-for="KmIngreso" type="number" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Motivo de la Orden</label>
+                    <textarea asp-for="Motivo" class="form-control" rows="4" required></textarea>
+                </div>
+
+                @if (Model.Id != 0)
+                {
+                    <div class="mb-3">
+                        <label class="form-label">Estado</label>
+                        <select asp-for="Estado" class="form-control">
+                            <option value="Pendiente" @(Model.Estado == "Pendiente" ? "selected" : "")>Pendiente</option>
+                            <option value="En Proceso" @(Model.Estado == "En Proceso" ? "selected" : "")>En Proceso</option>
+                            <option value="Completada" @(Model.Estado == "Completada" ? "selected" : "")>Completada</option>
+                            <option value="Cancelada" @(Model.Estado == "Cancelada" ? "selected" : "")>Cancelada</option>
+                        </select>
+                    </div>
+                }
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success">
+                        ✓ @(Model.Id == 0 ? "Crear Orden" : "Guardar Cambios")
+                    </button>
+                    <a href="/OrdenesView/Index" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
